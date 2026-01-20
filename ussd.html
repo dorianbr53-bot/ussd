@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panel Ejecutivo USSD – Entel Bolivia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --celeste:#00b4d8;
+    --celeste-oscuro:#0096c7;
+    --blanco:#ffffff;
+    --negro:#000000;
+    --gris:#f1f1f1;
+}
+
+body{
+    margin:0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:#000;
+    color:#fff;
+}
+
+header{
+    background:var(--celeste);
+    color:#000;
+    text-align:center;
+    padding:15px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.container{
+    padding:20px;
+}
+
+.card{
+    background:#111;
+    border:1px solid var(--celeste);
+    border-radius:12px;
+    padding:15px;
+    margin-bottom:20px;
+}
+
+.card h3{
+    margin-top:0;
+    color:var(--celeste);
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    border-radius:8px;
+    border:1px solid var(--celeste);
+    background:#000;
+    color:#fff;
+    font-size:16px;
+}
+
+input::placeholder{
+    color:#aaa;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.btn-main{
+    background:var(--celeste);
+    color:#000;
+}
+
+.btn-main:hover{
+    background:var(--celeste-oscuro);
+    color:#fff;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:10px;
+}
+
+.note{
+    text-align:center;
+    font-size:12px;
+    color:#ccc;
+    margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    Panel Ejecutivo de Transferencias – Entel Bolivia
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Número de destino</h3>
+        <input type="tel" id="numero" placeholder="Ej: 71234567">
+    </div>
+
+    <div class="card">
+        <h3>Transferencias rápidas</h3>
+        <div class="grid">
+            <button class="btn-main" onclick="transferirMonto(10)">10 Bs</button>
+            <button class="btn-main" onclick="transferirMonto(15)">15 Bs</button>
+            <button class="btn-main" onclick="transferirMonto(30)">30 Bs</button>
+            <button class="btn-main" onclick="transferirMonto(50)">50 Bs</button>
+            <button class="btn-main" onclick="transferirMonto(100)">100 Bs</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Otro monto</h3>
+        <input type="number" id="otroMonto" placeholder="Ingresa otro monto en Bs">
+        <button class="btn-main" onclick="transferirOtroMonto()">Transferir monto personalizado</button>
+    </div>
+
+    <div class="card">
+        <h3>Menú USSD Entel</h3>
+        <button class="btn-main" onclick="ejecutarUSSD('*133%23')">
+            Abrir menú *133#
+        </button>
+        <div class="note">
+            Luego marca manualmente:<br>
+            1 = Saldo transferencia | 2 = Saldo prepago | 3 = Consulta transferencias
+        </div>
+    </div>
+
+    <div class="note">
+        ⚠ Funciona solo en Android. El navegador abrirá el marcador y debes presionar “Llamar”.  
+        Este sistema es únicamente para pruebas.
+    </div>
+
+</div>
+
+<script>
+function ejecutarUSSD(codigo){
+    window.location.href = "tel:" + codigo;
+}
+
+function transferirMonto(monto){
+    const numero = document.getElementById("numero").value.trim();
+
+    if(!numero){
+        alert("Debes ingresar el número de destino.");
+        return;
+    }
+    if(numero.length < 8){
+        alert("Número inválido.");
+        return;
+    }
+
+    const ussd = `*133*${numero}*${monto}%23`;
+    ejecutarUSSD(ussd);
+}
+
+function transferirOtroMonto(){
+    const numero = document.getElementById("numero").value.trim();
+    const monto = document.getElementById("otroMonto").value.trim();
+
+    if(!numero || !monto){
+        alert("Debes ingresar el número y el monto.");
+        return;
+    }
+    if(numero.length < 8){
+        alert("Número inválido.");
+        return;
+    }
+
+    const ussd = `*133*${numero}*${monto}%23`;
+    ejecutarUSSD(ussd);
+}
+</script>
+
+</body>
+</html>
